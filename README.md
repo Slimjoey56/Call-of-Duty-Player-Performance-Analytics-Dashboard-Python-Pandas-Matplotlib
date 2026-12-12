@@ -1,78 +1,65 @@
 # Call of Duty Player Performance Analytics Dashboard
 
-A Python data analysis project exploring player performance through descriptive statistics, engineered metrics, and visualisation.
+**Analysis of 1,000 player records with pandas: engineered KPIs (K/D ratio, win rate, performance score), player rankings, comparisons by country and weapon, and a four-panel Matplotlib dashboard.**
 
-The analysis uses a dataset of 1,000 player records and produces charts summarising performance across players, countries, and weapon categories.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-## Questions Explored
+![Call of Duty analytics dashboard](images/cod_analytics_dashboard.png)
 
-- Which players have the highest kill totals?
-- How do kill/death ratios vary?
-- How do win rates compare across players?
-- Are there differences in the observed metrics across countries and weapons?
+## Questions explored
+
+- Who are the top players by kills, K/D ratio and win rate?
+- How are kills distributed across the player base?
+- Do countries or weapon choices differ in performance?
+- How do the performance metrics relate to each other?
 
 ## Dataset
 
-The repository includes `cod_players.csv` with eight original fields:
+`cod_players.csv`: 1,000 players from 10 countries, with eight fields: `Player`, `Country`, `Kills`, `Deaths`, `Wins`, `Matches`, `Accuracy` and `Weapon` (8 weapons).
 
-`Player`, `Country`, `Kills`, `Deaths`, `Wins`, `Matches`, `Accuracy`, and `Weapon`.
+## Workflow
 
-## Derived Metrics
+1. **Load and audit:** data types, summary statistics, and checks for missing values and duplicates.
+2. **Feature engineering:** `KD = Kills / Deaths`, `WinRate = Wins / Matches`, and a composite `PerformanceScore`.
+3. **Rank and group:** top 10 players, plus averages by country and by weapon.
+4. **Visualise:** bar charts, a histogram, a scatter plot and a correlation heatmap, combined into a dashboard.
 
-- **K/D ratio:** kills divided by deaths.
-- **Win rate:** wins divided by matches.
+## Findings
 
-These ratios should be calculated only for records with valid nonzero denominators.
+| Metric | Result |
+|---|---|
+| Median K/D ratio | 2.10 |
+| Median win rate | 65% |
+| Highest average K/D by country | Brazil (3.63), Germany (3.46) |
+| Lowest average K/D by country | USA (2.64) |
+| Most-used weapons | XM4 (149 players), Kilo 141 (134) |
 
-## Analysis Workflow
+<p align="center">
+  <img src="images/top10_kills.png" width="49%" alt="Top 10 players by kills">
+  <img src="images/kills_distribution.png" width="49%" alt="Distribution of kills">
+</p>
 
-1. Load and inspect the dataset using Pandas.
-2. Summarise distributions and check data quality.
-3. Calculate performance indicators.
-4. Rank and group players.
-5. Compare metrics by country and weapon.
-6. Present results using Matplotlib.
+**A data-quality observation:** kills, deaths and accuracy are almost completely uncorrelated (|r| < 0.05), and players with more matches don't record more kills. Real gameplay data wouldn't look like this, which suggests the dataset is synthetic. The project therefore shows the analysis and visualisation workflow; it doesn't support claims about real players.
 
-## Predictive modelling status
+## Why there is no predictive model
 
-The notebook's earlier `PerformanceTier` classifier has been removed. The tier was derived from `PerformanceScore`, which was itself calculated from the same record's K/D ratio and win rate. Predicting that derived label from overlapping match statistics creates a circular target and does not demonstrate genuine future-performance prediction. This repository is therefore presented as descriptive player analytics, not a validated predictive model.
+An earlier version trained a classifier to predict a `PerformanceTier`. That tier was calculated from the same K/D ratio and win rate used as inputs, so the model was effectively predicting its own inputs. I removed it rather than report a misleading accuracy figure. A real prediction task would need time-ordered match data and a next-match target.
 
-A future prediction version should use time-indexed match records, define a next-match outcome, and restrict predictors to information available before that match.
-
-## Tools
-
-Python, Pandas, Matplotlib, and Jupyter Notebook.
-
-## Repository Contents
-
-```text
-.
-├── Call of Duty Player Analytics Dashboard.ipynb
-├── cod_players.csv
-├── cod_analytics_dashboard.png
-├── Distribution of player kills.png
-├── Top 10 kills vs Death.png
-├── top10_kills.png
-└── README.md
-```
-
-## Dashboard Preview
-
-![Call of Duty analytics dashboard](cod_analytics_dashboard.png)
-
-## Run the Analysis
-
-Install Python, Pandas, Matplotlib, and Jupyter Notebook. Open the notebook and execute its cells in order:
+## Run it
 
 ```bash
-jupyter notebook
+git clone https://github.com/Slimjoey56/Call-of-Duty-Player-Performance-Analytics-Dashboard-Python-Pandas-Matplotlib.git
+cd Call-of-Duty-Player-Performance-Analytics-Dashboard-Python-Pandas-Matplotlib
+pip install -r requirements.txt
+jupyter notebook "Call of Duty Player Analytics Dashboard.ipynb"
 ```
 
-## Interpretation and Limitations
-
-The analysis is descriptive. Comparisons across players and countries depend on the quality, representativeness, and provenance of the underlying dataset. The data source and collection methodology should be documented before drawing wider conclusions.
+Charts are saved to `images/`.
 
 ## Author
 
-Jehosaphat Brobbey Impiani  
-[GitHub](https://github.com/Slimjoey56)
+**Jehosaphat Brobbey Impiani**
+[GitHub](https://github.com/Slimjoey56) · [LinkedIn](https://www.linkedin.com/in/jehosaphat-brobbey-impiani-9797b8252/)
